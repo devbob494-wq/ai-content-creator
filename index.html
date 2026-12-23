@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Créateur de contenu IA</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+  padding: 25px;
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #60a5fa; }
+textarea, select, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+textarea, select {
+  background: #1f2937;
+  color: white;
+  border: 1px solid #475569;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  font-size: 16px;
+}
+#result {
+  white-space: pre-wrap;
+  background: #1f2937;
+  padding: 15px;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+<h1>Créateur de contenu IA</h1>
+<p>Prépare tes idées de vidéos et tes scripts.</p>
+
+<label>Thème de ta vidéo</label>
+<textarea id="topic" placeholder="Exemple : Le Real Madrid prépare un transfert..."></textarea>
+
+<label>Type de contenu</label>
+<select id="type">
+<option>Idée de vidéo</option>
+<option>Script YouTube</option>
+<option>Vidéo courte</option>
+<option>Prompt vidéo IA</option>
+</select>
+
+<button onclick="generate()">Générer une proposition</button>
+
+<div id="result"></div>
+
+<script>
+function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const type = document.getElementById("type").value;
+  if (!topic) {
+    document.getElementById("result").textContent =
+      "Veuillez entrer un thème.";
+    return;
+  }
+  document.getElementById("result").textContent =
+    "Type : " + type +
+    "\nThème : " + topic +
+    "\n\nProposition : Développez ce sujet avec une introduction captivante, des informations intéressantes et une conclusion engageante.";
+}
+</script>
+</body>
+</html>
